@@ -1,0 +1,101 @@
+id,modelo,cidade,estado,ano,preco,pagamento
+1,911 Turbo S,São Paulo,SP,2023,1987000.0,Financiamento
+2,911 Turbo S,Goiânia,GO,2021,2183000.0,Financiamento
+3,911 Turbo S,Belo Horizonte,MG,2022,2135000.0,Financiamento
+4,718 Boxster,Goiânia,GO,2024,639000.0,À vista
+5,911 Carrera,Rio de Janeiro,RJ,2024,1069000.0,Financiamento
+6,Cayenne,Campinas,SP,2021,884000.0,Financiamento
+7,Cayenne,Recife,PE,2023,988000.0,Consórcio
+8,911 Turbo S,Brasília,DF,2021,2161000.0,Consórcio
+9,Cayenne,Recife,PE,2022,963000.0,Financiamento
+10,718 Boxster,Curitiba,PR,2021,755000.0,Leasing
+11,Panamera,Curitiba,PR,2024,1104000.0,Financiamento
+12,Cayenne,Porto Alegre,RS,2022,955000.0,Consórcio
+13,911 Turbo S,Recife,PE,2022,2151000.0,Financiamento
+14,Taycan,Brasília,DF,2023,975000.0,À vista
+15,718 Boxster,Porto Alegre,RS,2021,640000.0,Financiamento
+16,Cayenne,Brasília,DF,2023,808000.0,Leasing
+17,Cayenne,Belo Horizonte,MG,2024,888000.0,Leasing
+18,Taycan,Rio de Janeiro,RJ,2023,780000.0,Consórcio
+19,Macan,Recife,PE,2024,629000.0,Financiamento
+20,718 Boxster,Rio de Janeiro,RJ,2025,689000.0,Consórcio
+21,911 Turbo S,Rio de Janeiro,RJ,2022,2297000.0,Financiamento
+22,911 Turbo S,Brasília,DF,2024,2186000.0,À vista
+23,Macan,Goiânia,GO,2021,596000.0,Financiamento
+24,Macan,Porto Alegre,RS,2021,537000.0,Financiamento
+25,911 Carrera,Curitiba,PR,2025,1194000.0,À vista
+26,911 Turbo S,Curitiba,PR,2025,2193000.0,Financiamento
+27,718 Cayman,Goiânia,GO,2025,733000.0,À vista
+28,Taycan,São Paulo,SP,2021,961000.0,Leasing
+29,Macan,Belo Horizonte,MG,2021,529000.0,À vista
+30,911 Turbo S,Campinas,SP,2024,2311000.0,Leasing
+31,718 Cayman,Rio de Janeiro,RJ,2024,738000.0,Financiamento
+32,Panamera,Belo Horizonte,MG,2025,1138000.0,À vista
+33,Macan,Brasília,DF,2023,559000.0,À vista
+34,911 Turbo S,Belo Horizonte,MG,2022,1884000.0,Financiamento
+35,718 Boxster,Recife,PE,2022,600000.0,Consórcio
+36,911 Carrera,Belo Horizonte,MG,2021,1237000.0,Leasing
+37,911 Turbo S,Goiânia,GO,2022,2006000.0,À vista
+38,718 Cayman,Recife,PE,2025,655000.0,Consórcio
+39,Panamera,Belo Horizonte,MG,2021,951000.0,Financiamento
+40,Panamera,Brasília,DF,2024,1169000.0,Financiamento
+41,911 Turbo S,São Paulo,SP,2024,2261000.0,Consórcio
+42,911 Turbo S,Belo Horizonte,MG,2022,1956000.0,Financiamento
+43,Panamera,Rio de Janeiro,RJ,2023,1055000.0,Leasing
+44,911 Turbo S,Florianópolis,SC,2025,1904000.0,À vista
+45,911 Carrera,Campinas,SP,2022,1017000.0,À vista
+46,718 Boxster,Brasília,DF,2021,629000.0,Financiamento
+47,Panamera,Curitiba,PR,2024,1005000.0,À vista
+48,Taycan,Rio de Janeiro,RJ,2022,816000.0,Leasing
+49,911 Carrera,Porto Alegre,RS,2021,983000.0,À vista
+50,718 Cayman,São Paulo,SP,2025,586000.0,Financiamento
+51,911 Turbo S,Belo Horizonte,MG,2024,1916000.0,Leasing
+52,718 Boxster,Recife,PE,2025,606000.0,Financiamento
+53,Cayenne,Curitiba,PR,2022,955000.0,Financiamento
+54,Macan,Brasília,DF,2022,594000.0,Financiamento
+55,Cayenne,Campinas,SP,2021,903000.0,Leasing
+56,911 Turbo S,Campinas,SP,2025,1969000.0,Financiamento
+57,Cayenne,Campinas,SP,2022,882000.0,Financiamento
+58,Macan,Recife,PE,2025,494000.0,Consórcio
+59,Macan,Campinas,SP,2022,533000.0,Leasing
+60,718 Cayman,Curitiba,PR,2023,678000.0,Consórcio
+61,718 Boxster,Curitiba,PR,2025,688000.0,Leasing
+62,911 Carrera,Campinas,SP,2024,1214000.0,Financiamento
+63,Cayenne,Rio de Janeiro,RJ,2023,831000.0,Financiamento
+64,Panamera,Goiânia,GO,2021,956000.0,Leasing
+65,718 Cayman,Goiânia,GO,2021,718000.0,À vista
+66,718 Cayman,Brasília,DF,2022,579000.0,Financiamento
+67,911 Carrera,Porto Alegre,RS,2022,1171000.0,À vista
+68,Cayenne,Goiânia,GO,2024,1029000.0,Consórcio
+69,718 Boxster,Rio de Janeiro,RJ,2022,760000.0,Financiamento
+70,Cayenne,Brasília,DF,2022,857000.0,Consórcio
+71,911 Turbo S,Brasília,DF,2021,2335000.0,Financiamento
+72,Taycan,Porto Alegre,RS,2023,936000.0,Leasing
+73,718 Boxster,São Paulo,SP,2022,672000.0,Financiamento
+74,911 Turbo S,Curitiba,PR,2023,2212000.0,Financiamento
+75,Cayenne,São Paulo,SP,2021,1005000.0,Financiamento
+76,Macan,São Paulo,SP,2021,583000.0,Financiamento
+77,Cayenne,Brasília,DF,2025,1031000.0,Financiamento
+78,718 Boxster,Curitiba,PR,2021,729000.0,Financiamento
+79,718 Boxster,Porto Alegre,RS,2024,611000.0,À vista
+80,Cayenne,Recife,PE,2023,953000.0,Financiamento
+81,Macan,Goiânia,GO,2023,594000.0,Financiamento
+82,Macan,Goiânia,GO,2022,522000.0,À vista
+83,Panamera,Rio de Janeiro,RJ,2025,1085000.0,Financiamento
+84,911 Carrera,Curitiba,PR,2023,1030000.0,Consórcio
+85,Cayenne,Florianópolis,SC,2024,899000.0,Financiamento
+86,Taycan,Rio de Janeiro,RJ,2021,813000.0,À vista
+87,Cayenne,Campinas,SP,2022,955000.0,Financiamento
+88,718 Boxster,Rio de Janeiro,RJ,2021,607000.0,Leasing
+89,911 Turbo S,Florianópolis,SC,2024,2350000.0,À vista
+90,Panamera,Florianópolis,SC,2024,993000.0,À vista
+91,911 Carrera,Campinas,SP,2024,1033000.0,Consórcio
+92,Taycan,São Paulo,SP,2025,805000.0,Consórcio
+93,Taycan,Rio de Janeiro,RJ,2024,901000.0,Leasing
+94,Cayenne,Florianópolis,SC,2025,990000.0,Leasing
+95,Panamera,Goiânia,GO,2024,1178000.0,Consórcio
+96,Taycan,Florianópolis,SC,2023,921000.0,Consórcio
+97,Macan,Goiânia,GO,2024,588000.0,Financiamento
+98,911 Turbo S,Curitiba,PR,2022,2002000.0,Financiamento
+99,911 Turbo S,Rio de Janeiro,RJ,2022,1979000.0,À vista
+100,718 Boxster,Campinas,SP,2024,673000.0,À vista

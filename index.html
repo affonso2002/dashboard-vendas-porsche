@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendas Porsche | Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#E9ECEF;--painel:#FFFFFF;--tinta:#1B1E23;--suave:#5F6670;--linha:#CDD2D8;--vermelho:#C8102E;--petroleo:#2E5E6E;--prata:#9AA0A6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16191D;--painel:#20242A;--tinta:#E8EAED;--suave:#A3AAB3;--linha:#343A42;--vermelho:#E5383B;--petroleo:#6FA7B8;--prata:#7D848C}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tinta);font:16px/1.5 Barlow,system-ui,sans-serif}
+header{padding:2rem clamp(1rem,4vw,3rem) 1rem;border-bottom:4px solid var(--vermelho)}
+h1,h2,.kpi b{font-family:"Barlow Semi Condensed",Barlow,sans-serif}
+h1{margin:0;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;letter-spacing:-.01em}
+header p{margin:.25rem 0 0;color:var(--suave)}
+main{padding:1.5rem clamp(1rem,4vw,3rem) 3rem;max-width:1280px;margin:0 auto}
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-bottom:1.5rem}
+label{display:flex;flex-direction:column;font-size:.85rem;color:var(--suave);gap:.25rem}
+select,button{font:inherit;padding:.5rem;border:1px solid var(--linha);border-radius:4px;background:var(--painel);color:var(--tinta)}
+button{cursor:pointer;align-self:end;border-color:var(--tinta)}
+select:focus-visible,button:focus-visible{outline:2px solid var(--vermelho);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);margin-bottom:1.5rem}
+.kpi{background:var(--painel);padding:1rem 1.25rem}
+.kpi span{color:var(--suave);font-size:.9rem}
+.kpi b{display:block;font-size:2rem;font-weight:700;line-height:1.1}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.25rem}
+section{background:var(--painel);padding:1.25rem;border-left:4px solid var(--petroleo)}
+section.destaque{border-left-color:var(--vermelho);grid-column:1/-1}
+h2{margin:0;font-size:1.3rem;font-weight:700}
+section p{margin:.25rem 0 1rem;color:var(--suave);font-size:.95rem}
+.area{position:relative;height:300px}
+.vazio{padding:1rem;text-align:center;color:var(--suave)}
+footer{text-align:center;color:var(--suave);font-size:.85rem;padding-bottom:2rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vendas Porsche no Brasil</h1>
+  <p>100 vendas por modelo, cidade, ano e forma de pagamento</p>
+</header>
+<main>
+  <div class="filtros">
+    <label>Modelo<select id="f-modelo"></select></label>
+    <label>Estado<select id="f-estado"></select></label>
+    <label>Cidade<select id="f-cidade"></select></label>
+    <label>Ano<select id="f-ano"></select></label>
+    <label>Pagamento<select id="f-pagamento"></select></label>
+    <button id="limpar" type="button">Limpar filtros</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span>Vendas</span><b id="k-vendas">0</b></div>
+    <div class="kpi"><span>Receita total</span><b id="k-receita">0</b></div>
+    <div class="kpi"><span>Ticket médio</span><b id="k-ticket">0</b></div>
+    <div class="kpi"><span>Modelo que mais fatura</span><b id="k-lider">-</b></div>
+  </div>
+  <div id="msg-vazio" class="vazio" hidden>Nenhuma venda nesse recorte. Mude um filtro ou clique em Limpar filtros.</div>
+  <div class="grade">
+    <section class="destaque">
+      <h2>Quais modelos trazem mais receita?</h2>
+      <p>Receita por modelo, em milhões de reais, do maior para o menor.</p>
+      <div class="area"><canvas id="g-modelos"></canvas></div>
+    </section>
+    <section>
+      <h2>A receita está crescendo ano a ano?</h2>
+      <p>Receita e número de vendas por ano.</p>
+      <div class="area"><canvas id="g-anos"></canvas></div>
+    </section>
+    <section>
+      <h2>Como os clientes pagam?</h2>
+      <p>Participação de cada forma de pagamento nas vendas.</p>
+      <div class="area"><canvas id="g-pagamento"></canvas></div>
+    </section>
+  </div>
+</main>
+<footer>Dados embutidos no próprio HTML. Gráficos com Chart.js.</footer>
+<script>
+const DADOS = /*DADOS*/[{"id": "1", "modelo": "911 Turbo S", "cidade": "São Paulo", "estado": "SP", "ano": 2023, "preco": 1987000.0, "pagamento": "Financiamento"}, {"id": "2", "modelo": "911 Turbo S", "cidade": "Goiânia", "estado": "GO", "ano": 2021, "preco": 2183000.0, "pagamento": "Financiamento"}, {"id": "3", "modelo": "911 Turbo S", "cidade": "Belo Horizonte", "estado": "MG", "ano": 2022, "preco": 2135000.0, "pagamento": "Financiamento"}, {"id": "4", "modelo": "718 Boxster", "cidade": "Goiânia", "estado": "GO", "ano": 2024, "preco": 639000.0, "pagamento": "À vista"}, {"id": "5", "modelo": "911 Carrera", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2024, "preco": 1069000.0, "pagamento": "Financiamento"}, {"id": "6", "modelo": "Cayenne", "cidade": "Campinas", "estado": "SP", "ano": 2021, "preco": 884000.0, "pagamento": "Financiamento"}, {"id": "7", "modelo": "Cayenne", "cidade": "Recife", "estado": "PE", "ano": 2023, "preco": 988000.0, "pagamento": "Consórcio"}, {"id": "8", "modelo": "911 Turbo S", "cidade": "Brasília", "estado": "DF", "ano": 2021, "preco": 2161000.0, "pagamento": "Consórcio"}, {"id": "9", "modelo": "Cayenne", "cidade": "Recife", "estado": "PE", "ano": 2022, "preco": 963000.0, "pagamento": "Financiamento"}, {"id": "10", "modelo": "718 Boxster", "cidade": "Curitiba", "estado": "PR", "ano": 2021, "preco": 755000.0, "pagamento": "Leasing"}, {"id": "11", "modelo": "Panamera", "cidade": "Curitiba", "estado": "PR", "ano": 2024, "preco": 1104000.0, "pagamento": "Financiamento"}, {"id": "12", "modelo": "Cayenne", "cidade": "Porto Alegre", "estado": "RS", "ano": 2022, "preco": 955000.0, "pagamento": "Consórcio"}, {"id": "13", "modelo": "911 Turbo S", "cidade": "Recife", "estado": "PE", "ano": 2022, "preco": 2151000.0, "pagamento": "Financiamento"}, {"id": "14", "modelo": "Taycan", "cidade": "Brasília", "estado": "DF", "ano": 2023, "preco": 975000.0, "pagamento": "À vista"}, {"id": "15", "modelo": "718 Boxster", "cidade": "Porto Alegre", "estado": "RS", "ano": 2021, "preco": 640000.0, "pagamento": "Financiamento"}, {"id": "16", "modelo": "Cayenne", "cidade": "Brasília", "estado": "DF", "ano": 2023, "preco": 808000.0, "pagamento": "Leasing"}, {"id": "17", "modelo": "Cayenne", "cidade": "Belo Horizonte", "estado": "MG", "ano": 2024, "preco": 888000.0, "pagamento": "Leasing"}, {"id": "18", "modelo": "Taycan", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2023, "preco": 780000.0, "pagamento": "Consórcio"}, {"id": "19", "modelo": "Macan", "cidade": "Recife", "estado": "PE", "ano": 2024, "preco": 629000.0, "pagamento": "Financiamento"}, {"id": "20", "modelo": "718 Boxster", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2025, "preco": 689000.0, "pagamento": "Consórcio"}, {"id": "21", "modelo": "911 Turbo S", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2022, "preco": 2297000.0, "pagamento": "Financiamento"}, {"id": "22", "modelo": "911 Turbo S", "cidade": "Brasília", "estado": "DF", "ano": 2024, "preco": 2186000.0, "pagamento": "À vista"}, {"id": "23", "modelo": "Macan", "cidade": "Goiânia", "estado": "GO", "ano": 2021, "preco": 596000.0, "pagamento": "Financiamento"}, {"id": "24", "modelo": "Macan", "cidade": "Porto Alegre", "estado": "RS", "ano": 2021, "preco": 537000.0, "pagamento": "Financiamento"}, {"id": "25", "modelo": "911 Carrera", "cidade": "Curitiba", "estado": "PR", "ano": 2025, "preco": 1194000.0, "pagamento": "À vista"}, {"id": "26", "modelo": "911 Turbo S", "cidade": "Curitiba", "estado": "PR", "ano": 2025, "preco": 2193000.0, "pagamento": "Financiamento"}, {"id": "27", "modelo": "718 Cayman", "cidade": "Goiânia", "estado": "GO", "ano": 2025, "preco": 733000.0, "pagamento": "À vista"}, {"id": "28", "modelo": "Taycan", "cidade": "São Paulo", "estado": "SP", "ano": 2021, "preco": 961000.0, "pagamento": "Leasing"}, {"id": "29", "modelo": "Macan", "cidade": "Belo Horizonte", "estado": "MG", "ano": 2021, "preco": 529000.0, "pagamento": "À vista"}, {"id": "30", "modelo": "911 Turbo S", "cidade": "Campinas", "estado": "SP", "ano": 2024, "preco": 2311000.0, "pagamento": "Leasing"}, {"id": "31", "modelo": "718 Cayman", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2024, "preco": 738000.0, "pagamento": "Financiamento"}, {"id": "32", "modelo": "Panamera", "cidade": "Belo Horizonte", "estado": "MG", "ano": 2025, "preco": 1138000.0, "pagamento": "À vista"}, {"id": "33", "modelo": "Macan", "cidade": "Brasília", "estado": "DF", "ano": 2023, "preco": 559000.0, "pagamento": "À vista"}, {"id": "34", "modelo": "911 Turbo S", "cidade": "Belo Horizonte", "estado": "MG", "ano": 2022, "preco": 1884000.0, "pagamento": "Financiamento"}, {"id": "35", "modelo": "718 Boxster", "cidade": "Recife", "estado": "PE", "ano": 2022, "preco": 600000.0, "pagamento": "Consórcio"}, {"id": "36", "modelo": "911 Carrera", "cidade": "Belo Horizonte", "estado": "MG", "ano": 2021, "preco": 1237000.0, "pagamento": "Leasing"}, {"id": "37", "modelo": "911 Turbo S", "cidade": "Goiânia", "estado": "GO", "ano": 2022, "preco": 2006000.0, "pagamento": "À vista"}, {"id": "38", "modelo": "718 Cayman", "cidade": "Recife", "estado": "PE", "ano": 2025, "preco": 655000.0, "pagamento": "Consórcio"}, {"id": "39", "modelo": "Panamera", "cidade": "Belo Horizonte", "estado": "MG", "ano": 2021, "preco": 951000.0, "pagamento": "Financiamento"}, {"id": "40", "modelo": "Panamera", "cidade": "Brasília", "estado": "DF", "ano": 2024, "preco": 1169000.0, "pagamento": "Financiamento"}, {"id": "41", "modelo": "911 Turbo S", "cidade": "São Paulo", "estado": "SP", "ano": 2024, "preco": 2261000.0, "pagamento": "Consórcio"}, {"id": "42", "modelo": "911 Turbo S", "cidade": "Belo Horizonte", "estado": "MG", "ano": 2022, "preco": 1956000.0, "pagamento": "Financiamento"}, {"id": "43", "modelo": "Panamera", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2023, "preco": 1055000.0, "pagamento": "Leasing"}, {"id": "44", "modelo": "911 Turbo S", "cidade": "Florianópolis", "estado": "SC", "ano": 2025, "preco": 1904000.0, "pagamento": "À vista"}, {"id": "45", "modelo": "911 Carrera", "cidade": "Campinas", "estado": "SP", "ano": 2022, "preco": 1017000.0, "pagamento": "À vista"}, {"id": "46", "modelo": "718 Boxster", "cidade": "Brasília", "estado": "DF", "ano": 2021, "preco": 629000.0, "pagamento": "Financiamento"}, {"id": "47", "modelo": "Panamera", "cidade": "Curitiba", "estado": "PR", "ano": 2024, "preco": 1005000.0, "pagamento": "À vista"}, {"id": "48", "modelo": "Taycan", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2022, "preco": 816000.0, "pagamento": "Leasing"}, {"id": "49", "modelo": "911 Carrera", "cidade": "Porto Alegre", "estado": "RS", "ano": 2021, "preco": 983000.0, "pagamento": "À vista"}, {"id": "50", "modelo": "718 Cayman", "cidade": "São Paulo", "estado": "SP", "ano": 2025, "preco": 586000.0, "pagamento": "Financiamento"}, {"id": "51", "modelo": "911 Turbo S", "cidade": "Belo Horizonte", "estado": "MG", "ano": 2024, "preco": 1916000.0, "pagamento": "Leasing"}, {"id": "52", "modelo": "718 Boxster", "cidade": "Recife", "estado": "PE", "ano": 2025, "preco": 606000.0, "pagamento": "Financiamento"}, {"id": "53", "modelo": "Cayenne", "cidade": "Curitiba", "estado": "PR", "ano": 2022, "preco": 955000.0, "pagamento": "Financiamento"}, {"id": "54", "modelo": "Macan", "cidade": "Brasília", "estado": "DF", "ano": 2022, "preco": 594000.0, "pagamento": "Financiamento"}, {"id": "55", "modelo": "Cayenne", "cidade": "Campinas", "estado": "SP", "ano": 2021, "preco": 903000.0, "pagamento": "Leasing"}, {"id": "56", "modelo": "911 Turbo S", "cidade": "Campinas", "estado": "SP", "ano": 2025, "preco": 1969000.0, "pagamento": "Financiamento"}, {"id": "57", "modelo": "Cayenne", "cidade": "Campinas", "estado": "SP", "ano": 2022, "preco": 882000.0, "pagamento": "Financiamento"}, {"id": "58", "modelo": "Macan", "cidade": "Recife", "estado": "PE", "ano": 2025, "preco": 494000.0, "pagamento": "Consórcio"}, {"id": "59", "modelo": "Macan", "cidade": "Campinas", "estado": "SP", "ano": 2022, "preco": 533000.0, "pagamento": "Leasing"}, {"id": "60", "modelo": "718 Cayman", "cidade": "Curitiba", "estado": "PR", "ano": 2023, "preco": 678000.0, "pagamento": "Consórcio"}, {"id": "61", "modelo": "718 Boxster", "cidade": "Curitiba", "estado": "PR", "ano": 2025, "preco": 688000.0, "pagamento": "Leasing"}, {"id": "62", "modelo": "911 Carrera", "cidade": "Campinas", "estado": "SP", "ano": 2024, "preco": 1214000.0, "pagamento": "Financiamento"}, {"id": "63", "modelo": "Cayenne", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2023, "preco": 831000.0, "pagamento": "Financiamento"}, {"id": "64", "modelo": "Panamera", "cidade": "Goiânia", "estado": "GO", "ano": 2021, "preco": 956000.0, "pagamento": "Leasing"}, {"id": "65", "modelo": "718 Cayman", "cidade": "Goiânia", "estado": "GO", "ano": 2021, "preco": 718000.0, "pagamento": "À vista"}, {"id": "66", "modelo": "718 Cayman", "cidade": "Brasília", "estado": "DF", "ano": 2022, "preco": 579000.0, "pagamento": "Financiamento"}, {"id": "67", "modelo": "911 Carrera", "cidade": "Porto Alegre", "estado": "RS", "ano": 2022, "preco": 1171000.0, "pagamento": "À vista"}, {"id": "68", "modelo": "Cayenne", "cidade": "Goiânia", "estado": "GO", "ano": 2024, "preco": 1029000.0, "pagamento": "Consórcio"}, {"id": "69", "modelo": "718 Boxster", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2022, "preco": 760000.0, "pagamento": "Financiamento"}, {"id": "70", "modelo": "Cayenne", "cidade": "Brasília", "estado": "DF", "ano": 2022, "preco": 857000.0, "pagamento": "Consórcio"}, {"id": "71", "modelo": "911 Turbo S", "cidade": "Brasília", "estado": "DF", "ano": 2021, "preco": 2335000.0, "pagamento": "Financiamento"}, {"id": "72", "modelo": "Taycan", "cidade": "Porto Alegre", "estado": "RS", "ano": 2023, "preco": 936000.0, "pagamento": "Leasing"}, {"id": "73", "modelo": "718 Boxster", "cidade": "São Paulo", "estado": "SP", "ano": 2022, "preco": 672000.0, "pagamento": "Financiamento"}, {"id": "74", "modelo": "911 Turbo S", "cidade": "Curitiba", "estado": "PR", "ano": 2023, "preco": 2212000.0, "pagamento": "Financiamento"}, {"id": "75", "modelo": "Cayenne", "cidade": "São Paulo", "estado": "SP", "ano": 2021, "preco": 1005000.0, "pagamento": "Financiamento"}, {"id": "76", "modelo": "Macan", "cidade": "São Paulo", "estado": "SP", "ano": 2021, "preco": 583000.0, "pagamento": "Financiamento"}, {"id": "77", "modelo": "Cayenne", "cidade": "Brasília", "estado": "DF", "ano": 2025, "preco": 1031000.0, "pagamento": "Financiamento"}, {"id": "78", "modelo": "718 Boxster", "cidade": "Curitiba", "estado": "PR", "ano": 2021, "preco": 729000.0, "pagamento": "Financiamento"}, {"id": "79", "modelo": "718 Boxster", "cidade": "Porto Alegre", "estado": "RS", "ano": 2024, "preco": 611000.0, "pagamento": "À vista"}, {"id": "80", "modelo": "Cayenne", "cidade": "Recife", "estado": "PE", "ano": 2023, "preco": 953000.0, "pagamento": "Financiamento"}, {"id": "81", "modelo": "Macan", "cidade": "Goiânia", "estado": "GO", "ano": 2023, "preco": 594000.0, "pagamento": "Financiamento"}, {"id": "82", "modelo": "Macan", "cidade": "Goiânia", "estado": "GO", "ano": 2022, "preco": 522000.0, "pagamento": "À vista"}, {"id": "83", "modelo": "Panamera", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2025, "preco": 1085000.0, "pagamento": "Financiamento"}, {"id": "84", "modelo": "911 Carrera", "cidade": "Curitiba", "estado": "PR", "ano": 2023, "preco": 1030000.0, "pagamento": "Consórcio"}, {"id": "85", "modelo": "Cayenne", "cidade": "Florianópolis", "estado": "SC", "ano": 2024, "preco": 899000.0, "pagamento": "Financiamento"}, {"id": "86", "modelo": "Taycan", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2021, "preco": 813000.0, "pagamento": "À vista"}, {"id": "87", "modelo": "Cayenne", "cidade": "Campinas", "estado": "SP", "ano": 2022, "preco": 955000.0, "pagamento": "Financiamento"}, {"id": "88", "modelo": "718 Boxster", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2021, "preco": 607000.0, "pagamento": "Leasing"}, {"id": "89", "modelo": "911 Turbo S", "cidade": "Florianópolis", "estado": "SC", "ano": 2024, "preco": 2350000.0, "pagamento": "À vista"}, {"id": "90", "modelo": "Panamera", "cidade": "Florianópolis", "estado": "SC", "ano": 2024, "preco": 993000.0, "pagamento": "À vista"}, {"id": "91", "modelo": "911 Carrera", "cidade": "Campinas", "estado": "SP", "ano": 2024, "preco": 1033000.0, "pagamento": "Consórcio"}, {"id": "92", "modelo": "Taycan", "cidade": "São Paulo", "estado": "SP", "ano": 2025, "preco": 805000.0, "pagamento": "Consórcio"}, {"id": "93", "modelo": "Taycan", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2024, "preco": 901000.0, "pagamento": "Leasing"}, {"id": "94", "modelo": "Cayenne", "cidade": "Florianópolis", "estado": "SC", "ano": 2025, "preco": 990000.0, "pagamento": "Leasing"}, {"id": "95", "modelo": "Panamera", "cidade": "Goiânia", "estado": "GO", "ano": 2024, "preco": 1178000.0, "pagamento": "Consórcio"}, {"id": "96", "modelo": "Taycan", "cidade": "Florianópolis", "estado": "SC", "ano": 2023, "preco": 921000.0, "pagamento": "Consórcio"}, {"id": "97", "modelo": "Macan", "cidade": "Goiânia", "estado": "GO", "ano": 2024, "preco": 588000.0, "pagamento": "Financiamento"}, {"id": "98", "modelo": "911 Turbo S", "cidade": "Curitiba", "estado": "PR", "ano": 2022, "preco": 2002000.0, "pagamento": "Financiamento"}, {"id": "99", "modelo": "911 Turbo S", "cidade": "Rio de Janeiro", "estado": "RJ", "ano": 2022, "preco": 1979000.0, "pagamento": "À vista"}, {"id": "100", "modelo": "718 Boxster", "cidade": "Campinas", "estado": "SP", "ano": 2024, "preco": 673000.0, "pagamento": "À vista"}]/*FIM*/;
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const mi = v => (v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi";
+const campos = ["modelo","estado","cidade","ano","pagamento"];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const graficos = {};
+
+function preencher(campo, base){
+  const sel = document.getElementById("f-"+campo), atual = sel.value;
+  const valores = [...new Set(base.map(d=>d[campo]))].sort((a,b)=>a>b?1:-1);
+  sel.innerHTML = '<option value="">Todos</option>' + valores.map(v=>`<option>${v}</option>`).join("");
+  sel.value = valores.map(String).includes(atual) ? atual : "";
+}
+function filtrar(){
+  return DADOS.filter(d => campos.every(c => { const v=document.getElementById("f-"+c).value; return !v || String(d[c])===v; }));
+}
+function somar(base, chave){
+  const m = {}; base.forEach(d => { m[d[chave]] = m[d[chave]] || {receita:0,qtd:0}; m[d[chave]].receita += d.preco; m[d[chave]].qtd++; });
+  return m;
+}
+function desenhar(id, config){
+  graficos[id]?.destroy();
+  graficos[id] = new Chart(document.getElementById(id), config);
+}
+function atualizar(){
+  const estado = document.getElementById("f-estado").value;
+  preencher("cidade", estado ? DADOS.filter(d=>d.estado===estado) : DADOS);
+  const base = filtrar();
+  document.getElementById("msg-vazio").hidden = base.length > 0;
+  const receita = base.reduce((s,d)=>s+d.preco,0);
+  const porModelo = Object.entries(somar(base,"modelo")).sort((a,b)=>b[1].receita-a[1].receita);
+  document.getElementById("k-vendas").textContent = base.length;
+  document.getElementById("k-receita").textContent = "R$ " + mi(receita);
+  document.getElementById("k-ticket").textContent = base.length ? brl(receita/base.length) : "-";
+  document.getElementById("k-lider").textContent = porModelo[0]?.[0] || "-";
+
+  Chart.defaults.color = css("--suave");
+  Chart.defaults.borderColor = css("--linha");
+  Chart.defaults.font.family = "Barlow, system-ui, sans-serif";
+
+  desenhar("g-modelos",{type:"bar",
+    data:{labels:porModelo.map(m=>m[0]),datasets:[{label:"Receita",data:porModelo.map(m=>m[1].receita/1e6),
+      backgroundColor:porModelo.map((_,i)=>i===0?css("--vermelho"):css("--prata"))}]},
+    options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>`${brl(c.raw*1e6)} em ${porModelo[c.dataIndex][1].qtd} vendas`}}}}});
+
+  const porAno = Object.entries(somar(base,"ano")).sort((a,b)=>a[0]-b[0]);
+  desenhar("g-anos",{type:"line",
+    data:{labels:porAno.map(a=>a[0]),datasets:[
+      {label:"Receita (R$ mi)",data:porAno.map(a=>a[1].receita/1e6),borderColor:css("--vermelho"),backgroundColor:css("--vermelho"),yAxisID:"y",tension:.25},
+      {label:"Vendas",data:porAno.map(a=>a[1].qtd),borderColor:css("--petroleo"),backgroundColor:css("--petroleo"),borderDash:[5,4],yAxisID:"y1",tension:.25}]},
+    options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true,title:{display:true,text:"R$ milhões"}},
+      y1:{beginAtZero:true,position:"right",grid:{drawOnChartArea:false},title:{display:true,text:"Vendas"}}}}});
+
+  const porPag = Object.entries(somar(base,"pagamento")).sort((a,b)=>b[1].qtd-a[1].qtd);
+  desenhar("g-pagamento",{type:"doughnut",
+    data:{labels:porPag.map(p=>p[0]),datasets:[{data:porPag.map(p=>p[1].qtd),
+      backgroundColor:[css("--vermelho"),css("--petroleo"),css("--prata"),css("--tinta")],borderColor:css("--painel")}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{position:"bottom"},
+      tooltip:{callbacks:{label:c=>`${c.label}: ${c.raw} vendas (${Math.round(c.raw/base.length*100)}%), ticket médio ${brl(porPag[c.dataIndex][1].receita/c.raw)}`}}}}});
+}
+campos.forEach(c => { preencher(c, DADOS); document.getElementById("f-"+c).addEventListener("change", atualizar); });
+document.getElementById("limpar").addEventListener("click",()=>{ campos.forEach(c=>document.getElementById("f-"+c).value=""); atualizar(); });
+atualizar();
+</script>
+</body>
+</html>
